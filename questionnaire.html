@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Questionnaire Satisfaction Industrial Data Performance</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  fieldset { margin-bottom: 15px; padding: 15px; border-radius: 8px; border: 1px solid #ccc; }
+  legend { font-weight: bold; }
+  label { display: block; margin: 5px 0; }
+  textarea { width: 100%; min-height: 50px; margin-top: 5px; }
+  .hidden { display: none; }
+  #thanks { display: none; margin-top: 20px; font-weight: bold; color: green; }
+  #exportBlock { display: none; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Formulaire d'Évaluation de la Satisfaction</h1>
+<p>Votre avis est essentiel pour améliorer la qualité des cours. Merci de prendre quelques minutes pour partager votre ressenti et vos suggestions.</p>
+
+<form id="questionnaire" onsubmit="handleSubmit(event)">
+  <!-- Question 1 -->
+  <fieldset>
+    <legend>1. Informations générales</legend>
+    <label><input type="radio" name="option_generale" value="EM" required> EM</label>
+    <label><input type="radio" name="option_generale" value="OM" required> OM</label>
+  </fieldset>
+
+  <!-- Question 2 -->
+  <fieldset>
+    <legend>2. Clarté et Structure du Cours</legend>
+    <label><input type="radio" name="clarte" value="1" required> 1</label>
+    <label><input type="radio" name="clarte" value="2" required> 2</label>
+    <label><input type="radio" name="clarte" value="3" required> 3</label>
+    <label><input type="radio" name="clarte" value="4" required> 4</label>
+    <label><input type="radio" name="clarte" value="5" required> 5</label>
+    <textarea id="clarte_precisions" name="clarte_precisions" class="hidden" placeholder="Merci de préciser les points à améliorer"></textarea>
+  </fieldset>
+
+  <!-- Question 3 -->
+  <fieldset>
+    <legend>3. Compréhension des Objectifs</legend>
+    <label><input type="radio" name="objectifs" value="tres_clairs" required> Très clairs</label>
+    <label><input type="radio" name="objectifs" value="assez_clairs" required> Assez clairs</label>
+    <label><input type="radio" name="objectifs" value="peu_clairs" required> Peu clairs</label>
+  </fieldset>
+
+  <!-- Question 4 -->
+  <fieldset>
+    <legend>4. Exercice Préparatoire</legend>
+    <label><input type="radio" name="ex_prepa" value="oui" required> Oui</label>
+    <label><input type="radio" name="ex_prepa" value="non" required> Non</label>
+    <label><input type="radio" name="ex_prepa" value="neutre" required> Neutre</label>
+    <textarea id="ex_prepa_precisions" name="ex_prepa_precisions" class="hidden" placeholder="Merci d'expliquer"></textarea>
+  </fieldset>
+
+  <!-- Question 5 -->
+  <fieldset>
+    <legend>5. Pertinence des Exercices Pratiques</legend>
+    <label><input type="radio" name="pertinence" value="1" required> 1</label>
+    <label><input type="radio" name="pertinence" value="2" required> 2</label>
+    <label><input type="radio" name="pertinence" value="3" required> 3</label>
+    <label><input type="radio" name="pertinence" value="4" required> 4</label>
+    <label><input type="radio" name="pertinence" value="5" required> 5</label>
+    <textarea id="pertinence_precisions" name="pertinence_precisions" class="hidden" placeholder="Merci de préciser"></textarea>
+  </fieldset>
+
+  <!-- Question 6 -->
+  <fieldset>
+    <legend>6. Mise en Pratique</legend>
+    <label><input type="radio" name="mise_pratique" value="oui_clairement" required> Oui, clairement</label>
+    <label><input type="radio" name="mise_pratique" value="oui_partiellement" required> Oui, partiellement</label>
+    <label><input type="radio" name="mise_pratique" value="non" required> Non</label>
+    <textarea name="mise_pratique_comment" required></textarea>
+  </fieldset>
+
+  <!-- Question 7 -->
+  <fieldset>
+    <legend>7. Difficulté / Charge</legend>
+    <label><input type="radio" name="difficulte" value="non" required> Non</label>
+    <label><input type="radio" name="difficulte" value="parfois" required> Parfois</label>
+    <label><input type="radio" name="difficulte" value="oui" required> Oui</label>
+    <textarea id="difficulte_precisions" name="difficulte_precisions" class="hidden"></textarea>
+  </fieldset>
+
+  <!-- Question 8 -->
+  <fieldset>
+    <legend>8. Comparaison Supply Chain</legend>
+    <label><input type="radio" name="comparaison" value="plus_concret" required> Plus concret</label>
+    <label><input type="radio" name="comparaison" value="equiv" required> Équivalent</label>
+    <label><input type="radio" name="comparaison" value="moins_clair" required> Moins clair</label>
+    <textarea name="comparaison_comment" required></textarea>
+  </fieldset>
+
+  <!-- Question 9 -->
+  <fieldset>
+    <legend>9. Utilité</legend>
+    <label><input type="radio" name="utilite" value="oui" required> Oui</label>
+    <label><input type="radio" name="utilite" value="non" required> Non</label>
+    <label><input type="radio" name="utilite" value="incertain" required> Pas certain</label>
+  </fieldset>
+
+  <!-- Question 10 -->
+  <fieldset>
+    <legend>10. Points Forts</legend>
+    <textarea name="points_forts" required></textarea>
+  </fieldset>
+
+  <!-- Question 11 -->
+  <fieldset>
+    <legend>11. Suggestions</legend>
+    <textarea name="suggestions" required></textarea>
+  </fieldset>
+
+  <!-- Question 12 -->
+  <fieldset>
+    <legend>💬 Commentaire libre (facultatif)</legend>
+    <textarea name="commentaire_libre"></textarea>
+  </fieldset>
+
+  <button type="submit">Envoyer</button>
+</form>
+
+<div id="thanks">✅ Merci pour votre participation !</div>
+<div id="exportBlock">
+  <a id="exportLink" download="reponses.json">Télécharger vos réponses (JSON/CSV)</a>
+</div>
+
+<script>
+  // Affichage conditionnel
+  document.querySelectorAll('input[name="clarte"]').forEach(r => r.addEventListener('change', () => {
+    document.getElementById('clarte_precisions').classList.toggle('hidden', !(r.value < 3));
+  }));
+  document.querySelectorAll('input[name="ex_prepa"]').forEach(r => r.addEventListener('change', () => {
+    document.getElementById('ex_prepa_precisions').classList.toggle('hidden', r.value === 'non');
+  }));
+  document.querySelectorAll('input[name="pertinence"]').forEach(r => r.addEventListener('change', () => {
+    document.getElementById('pertinence_precisions').classList.toggle('hidden', !(r.value < 3));
+  }));
+  document.querySelectorAll('input[name="difficulte"]').forEach(r => r.addEventListener('change', () => {
+    document.getElementById('difficulte_precisions').classList.toggle('hidden', r.value !== 'oui');
+  }));
+
+  // Fonction d'envoi des réponses au Google Sheet via Apps Script
+  function handleSubmit(e){
+    e.preventDefault();
+    const fm = new FormData(e.target);
+    const out = {};
+    for(const [k,v] of fm.entries()){
+      if(out[k]){
+        if(Array.isArray(out[k])) out[k].push(v);
+        else out[k] = [out[k],v];
+      } else out[k] = v;
+    }
+
+    fetch("https://script.google.com/macros/s/AKfycbxJjTMfKG9KvyUjIizd63xqzwai68laqI38LXWmPTHgas2wUIvvCDLMeunSPXWDWMa5/exec", {
+      method: "POST",
+      body: JSON.stringify(out),
+      headers: { "Content-Type": "application/json" }
+    })
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('thanks').style.display='block';
+      const blob = new Blob([JSON.stringify(out,null,2)], {type:'application/json'});
+      document.getElementById('exportLink').href = URL.createObjectURL(blob);
+      document.getElementById('exportBlock').style.display='block';
+    })
+    .catch(err => console.error(err));
+  }
+</script>
+</body>
+</html>
